@@ -1,0 +1,9 @@
+<odoo>
+    <data>
+        <record id="data_qb" model="qb.backend">
+            <field name="name">QB Connect</field>
+            <field name="connection_type">sandbox</field>
+            <field name="location">https://sandbox-quickbooks.api.intuit.com/v3/company/</field>
+        </record>
+    </data>
+</odoo>

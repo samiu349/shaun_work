@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Paperformat is also defined in report/report_fdw_biodata.xml, but we keep this file to ensure data loads early if needed -->
+</odoo>

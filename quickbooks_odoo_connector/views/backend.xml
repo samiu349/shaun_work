@@ -1,0 +1,233 @@
+<odoo>
+    <data>
+        <record id="backend_menu" model="ir.actions.act_window">
+            <field name="name">Backend</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">qb.backend</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <record model="ir.ui.view" id="Backend_tree_view">
+            <field name="name">Backend</field>
+            <field name="model">qb.backend</field>
+            <field name="arch" type="xml">
+                <list string="Backend Tree" create="False">
+                    <field name="name"/>
+                </list>
+            </field>
+        </record>
+
+        <record model="ir.ui.view" id="backend_form">
+            <field name="name">Register</field>
+            <field name="model">qb.backend</field>
+            <field name="arch" type="xml">
+                <form string="Configuration Form" create="False">
+                    <sheet>
+                        <notebook>
+                        <page name="Configuration">
+                            <div>
+                                <button string="OAuth2 Authorization" class="oe_highlight" invisible="connection_by != 'oauth2'"
+                                    type="object" name="qb_authorization_o2_step1"/>
+                                    <span style="display:inline-block; width:10px;"></span>
+                                <button string="Test Connection" class="oe_highlight"
+                                    type="object" invisible="type != 'oauth2'" name="test_connection"/>
+                                    <span style="display:inline-block; width:10px;"></span>
+                                <button string="Refresh Token" class="oe_highlight"
+                                    type="object"  invisible="type != 'oauth2'" name="refresh_connection" />
+                            </div>
+                        <h2/>
+                        <h2>
+                            <field name="name" placeholder="Configuration Name" readonly="1"/>
+                        </h2>
+                        <separator string="Configuration"/>
+                        <group>
+                            <group>
+                                <field name="connection_by" />
+                                <field name="redirect_uri" string="Domain/Redirect URL"/>
+                                <field name="connection_type" />
+                            </group>
+                            <group>
+                            </group>
+                        </group>
+                        <group col="2">
+                            <field name="location" placeholder="Enter Production OR Sandbox URL" readonly="1" force_save = "1" />
+                            <field name="client_key" placeholder="Enter Consumer Key" invisible="connection_by != 'oauth2'" />
+                            <field name="client_secret" placeholder="Enter Consumer Secret Key" invisible="connection_by != 'oauth2'" />
+                            <field name="type" invisible="connection_by != 'oauth2'"/>
+                            <field name="company_id" placeholder="Ream ID"/>
+                            <field name="o2_go_to" placeholder='Go to the whole url after Authorization' widget="url" force_save = "1" />
+                            <field name="o2_auth_url" placeholder='Enter the whole url after Authorization' readonly="1"/>
+                        </group>
+                        <group invisible="type != 'oauth1'">
+                            <field name="request_token_url" />
+                            <field name="access_token_url" />
+                            <field name="authorization_base_url" />
+                            <field name="resource_owner_key" placeholder="Request Token(Auto-Generatable)"/>
+                            <field name="resource_owner_secret" placeholder="Request Secret Token(Auto-Generatable)"/>
+                            <field name="new_url" placeholder='Enter the whole url after Authorization'/>
+                            <field name="verify_ssl" invisible="1"/>
+                            <field name="default_lang_id" invisible="1"/>
+                            <field name="go_to" placeholder='Go to the whole url after Authorization' widget="url"/>
+                        </group>
+                        <group invisible="type != 'oauth2'">
+                            <field name="oauth2_authorization_base_url" />
+                            <field name="token_url"/>
+                            <field name="record_no"/>
+                            <field name="scope"/>
+                        </group>
+                        <group>
+                                <field name="data" widget="radio"/>
+                        </group>
+                        <group>
+                            <field name="start_date" invisible="data == 'all'" required="data == 'custom'" class="oe_inline"/>
+                            <field name="end_date"  invisible="data == 'all'" required="data == 'custom'" class="oe_inline"/>
+                        </group>
+
+<!--                        <group>-->
+<!--                            <field name="page"  string="Page"/>-->
+<!--                            <field name="No_of_records" string="No of records" readonly="1"/>-->
+<!--                        </group>-->
+<!--                        <notebook>-->
+                            </page>
+                            <page string="Import">
+                                
+                                <group>
+                                    <label for="import_accounts" string="Import Accounts" class="oe_inline"/>
+                                    <button name="import_accounts" type="object" class="oe_highlight"
+                                            string="Import Accounts"/>
+                                
+                                    <label for="import_taxes" string="Import Account Tax Code" class="oe_inline"/>
+                                    <button name="import_taxes" type="object" class="oe_highlight"
+                                            string="Import Account Tax Code"/>
+
+                                    <label for="import_terms" string="Import Payment Term" class="oe_inline"/>
+                                    <button name="import_terms" type="object" class="oe_highlight" string="Import Payment Term"/>
+
+                                    <label for="import_payment_methods" string="Import Payment Providers" class="oe_inline"/>
+                                    <button name="import_payment_methods" type="object" class="oe_highlight" string="Import Payment Providers"/>
+
+                                    <label for="import_customers_new" string="Import Customers" class="oe_inline"/>
+                                    <button name="import_customers_new" type="object" class="oe_highlight" string="Import Customers"/>
+
+                                    <label for="import_vendors_new" string="Import Vendors" class="oe_inline"/>
+                                    <button name="import_vendors_new" type="object" class="oe_highlight" string="Import Vendors"/>
+
+                                    <label for="import_employees_new" string="Import Employees" class="oe_inline"/>
+                                    <button name="import_employees_new" type="object" class="oe_highlight" string="Import Employees"/>
+
+                                    <label for="import_departments" string="Import Employees Department" class="oe_inline"/>
+                                    <button name="import_departments" type="object" class="oe_highlight" string="Import Employees Department"/>
+
+                                    <label for="import_products_category" string="Import Product Category" class="oe_inline"/>
+                                    <button name="import_products_category" type="object" class="oe_highlight" string="Import Product Category"/>
+
+                                    <label for="import_products_new" string="Import Products" class="oe_inline"/>
+                                    <button name="import_products_new" type="object" class="oe_highlight" string="Import Products"/>
+
+                                    <label for="import_sales" string="Import Sales" class="oe_inline"/>
+                                    <button name="import_sales" type="object" class="oe_highlight" string="Import Sales"/>
+
+                                    <label for="import_estimates" string="Import Estimate" class="oe_inline"/>
+                                    <button name="import_estimates" type="object" class="oe_highlight" string="Import Estimate"/>
+
+                                    <label for="import_invoices" string="Import Invoices" class="oe_inline"/>
+                                    <button name="import_invoices" type="object" class="oe_highlight" string="Import Invoices"/>
+
+                                    <label for="import_invoicePayments" string="Import Invoice Payments" class="oe_inline"/>
+                                    <button name="import_invoicePayments" type="object" class="oe_highlight" string="Import Invoice Payments"/>
+                              
+                                   <label for="import_purchases" string="Import Purchase" class="oe_inline"/>
+                                   <button name="import_purchases" type="object" class="oe_highlight" string="Import Purchase"/>
+                              
+                                   <label for="import_bills" string="Import Bills" class="oe_inline"/>
+                                   <button name="import_bills" type="object" class="oe_highlight" string="Import Bills"/>
+                              
+                                   <label for="import_billpayments" string="Import Bills Payments" class="oe_inline"/>
+                                   <button name="import_billpayments" type="object" class="oe_highlight" string="Import Bills Payments"/>
+                              
+                                   <label for="import_journals" string="Import Journal" class="oe_inline"/>
+                                   <button name="import_journals" type="object" class="oe_highlight" string="Import Journal"/>
+                                </group>
+                            
+                            </page>
+                           <page string="Export">
+                               <group>
+                                   <label for="export_customers" string="Export Customers" class="oe_inline"/>
+                                   <button name="export_customers" type="object" class="oe_highlight" string="Export Customers"/>
+                            
+                                   <label for="export_vendors" string="Export Vendors" class="oe_inline"/>
+                                   <button name="export_vendors" type="object" class="oe_highlight" string="Export Vendors"/>
+
+                                   <label for="export_category" string="Export Product Category"
+                                       class="oe_inline" />
+                                   <button name="export_category" type="object" class="oe_highlight"
+                                       string="Export Product Category" />
+
+                                   <label for="export_items" string="Export Product" class="oe_inline"/>
+                                   <button name="export_items" type="object" class="oe_highlight" string="Export Items"/>
+                          
+                                   <label for="export_employees" string="Export Employees" class="oe_inline"/>
+                                   <button name="export_employees" type="object" class="oe_highlight" string="Export Employees"/>
+                       
+                                   <label for="export_departments" string="Export Employees Departments" class="oe_inline"/>
+                                   <button name="export_departments" type="object" class="oe_highlight" string="Export Departments"/>
+                            
+                                   <label for="export_sales" string="Export Sales" class="oe_inline"/>
+                                   <button name="export_sales" type="object" class="oe_highlight" string="Export Sales"/>
+                          
+                                   <label for="export_estimate" string="Export Estimate" class="oe_inline"/>
+                                   <button name="export_estimate" type="object" class="oe_highlight" string="Export Estimate"/>
+
+                                    <label for="export_invoice" string="Export Invoice" class="oe_inline"/>
+                                   <button name="export_invoice" type="object" class="oe_highlight" string="Export Invoice"/>
+
+                                   <label for="export_purchases" string="Export Purchases" class="oe_inline"/>
+                                   <button name="export_purchases" type="object" class="oe_highlight" string="Export Purchases"/>
+                             
+                                   <label for="export_bills" string="Export Bills" class="oe_inline"/>
+                                   <button name="export_bills" type="object" class="oe_highlight" string="Export Bills"/>
+                            
+                                    <label for="export_payments" string="Export Payments" class="oe_inline"/>
+                                   <button name="export_payments" type="object" class="oe_highlight" string="Export Payments"/>
+<!--                                    <label for="export_accounts" string="Export Accounts" class="oe_inline"/>-->
+<!--                                    <button name="export_accounts" type="object" class="oe_highlight" string="Export Accounts"/>-->
+                             
+                                   
+                              
+<!--                                    <label for="export_payment_methods" string="Export Payments Methods" class="oe_inline"/>-->
+<!--                                    <button name="export_payment_methods" type="object" class="oe_highlight" string="Export Payments Methods"/>-->
+                              
+<!--                               -->
+<!--                                    <label for="export_tax" string="Export Tax" class="oe_inline"/>-->
+<!--                                    <button name="export_tax" type="object" class="oe_highlight" string="Export Tax Methods"/>-->
+                               </group>
+                           </page>
+                           <page string="Extra Field">
+                               <group>
+                                   <field name="asset_account_ref" domain="[('backend_id', '!=', None ), ('account_type', '=', 'asset_current')]"/>
+                               </group>
+                           </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record model="ir.actions.act_window.view" id="bk_backend_view_form">
+            <field name="act_window_id" ref="backend_menu" />
+            <field name="sequence" eval="20" />
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="backend_form"/>
+        </record>
+
+
+        <record model="ir.actions.act_window.view" id="bk_backend_view_tree">
+            <field name="act_window_id" ref="backend_menu" />
+            <field name="sequence" eval="10" />
+            <field name="view_mode">list</field>
+            <field name="view_id" ref="Backend_tree_view" />
+        </record>
+        <menuitem id="quickbook_menu" name="Quickbooks" sequence="0"/>
+        <menuitem id="configuration_menu" name="Configuration" parent="quickbook_menu" action="backend_menu"/>
+    </data>
+</odoo>

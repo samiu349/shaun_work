@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="fdw_biodata_report">
+    <t t-call="web.basic_layout">
+      <t t-foreach="docs" t-as="o">
+        <!-- ======================= PAGE A-1 ======================= -->
+        <div class="page">
+          <style>
+            .page { font-size: 11px; }
+            h2, h3 { margin: 0 0 6px 0; }
+            .muted { color: #333; }
+            .table { width: 100%; border-collapse: collapse; }
+            .table td, .table th { border: 1px solid #000; padding: 3px; vertical-align: top;}
+            .no-border td, .no-border th { border: none !important; }
+            .section-title { font-weight: bold; margin: 6px 0 4px; }
+            .photo-box { border:1px solid #000; width: 38mm; height: 48mm; float:right; text-align:center; font-size:10px; display:flex; align-items:center; justify-content:center; }
+            .small { font-size: 10px; }
+            .checkbox { font-family: DejaVu Sans; font-size: 12px; }
+            .page-break { page-break-after: always; }
+            .footer-code { text-align: right; font-weight: bold; margin-top: 4px; }
+            .w-50 { width:50%; }
+          </style>
+
+          <div>
+            <div class="photo-box">
+              <t t-if="o.image_1920">
+                <img t-att-src="'data:image/png;base64,%s' % o.image_1920.decode() if isinstance(o.image_1920, bytes) else 'data:image/png;base64,%s' % (o.image_1920 or '')" style="max-width:100%; max-height:100%;" />
+              </t>
+              <t t-if="not o.image_1920">PHOTO (half/full bodied and coloured)</t>
+            </div>
+
+            <h2>BIO-DATA OF FOREIGN DOMESTIC WORKER (FDW)</h2>
+            <p class="small muted">*Please ensure that you run through the information within the biodata as it is an important document to help you select a suitable FDW</p>
+          </div>
+
+          <div class="section-title">A) PROFILE OF FDW</div>
+          <div class="section-title">A1 Personal Information</div>
+          <table class="table">
+            <tr>
+              <td class="w-50">1. Name: <b><t t-esc="o.name or ''"/></b></td>
+              <td>2. Date of birth: <t t-esc="o.fdw_dob or ''"/> &nbsp;&nbsp; Age: <t t-esc="o.fdw_age or ''"/></td>
+            </tr>
+            <tr>
+              <td>3. Place of birth: <t t-esc="o.fdw_place_of_birth or ''"/></td>
+              <td>4. Height &amp; weight: <t t-esc="o.fdw_height_cm or ''"/> cm &nbsp; <t t-esc="o.fdw_weight_kg or ''"/> kg</td>
+            </tr>
+            <tr>
+              <td>5. Nationality: <t t-esc="o.fdw_nationality or ''"/></td>
+              <td>6. Residential address in home country: <t t-esc="o.fdw_home_address or ''"/></td>
+            </tr>
+            <tr>
+              <td>7. Name of port / airport to be repatriated to: <t t-esc="o.fdw_repatriation_port or ''"/></td>
+              <td>8. Contact number in home country: <t t-esc="o.fdw_home_contact or ''"/></td>
+            </tr>
+            <tr>
+              <td>9. Religion: <t t-esc="o.fdw_religion or ''"/></td>
+              <td>10. Education level: <t t-esc="o.fdw_education_level or ''"/></td>
+            </tr>
+            <tr>
+              <td>11. Number of siblings: <t t-esc="o.fdw_num_siblings or ''"/></td>
+              <td>12. Marital status: <t t-esc="dict(o._fields['fdw_marital_status'].selection).get(o.fdw_marital_status) if o.fdw_marital_status else ''"/></td>
+            </tr>
+            <tr>
+              <td>13. Number of children: <t t-esc="o.fdw_num_children or ''"/></td>
+              <td>- Age(s) of children (if any): <t t-esc="o.fdw_children_ages or ''"/></td>
+            </tr>
+          </table>
+
+          <div class="section-title">A2 Medical History/Dietary Restrictions</div>
+          <table class="table">
+            <tr>
+              <td>14. Allergies (if any): <t t-esc="o.fdw_allergies or ''"/></td>
+            </tr>
+            <tr>
+              <td>
+                15. Past and existing illnesses (including chronic ailments and illnesses requiring medication):<br/>
+                <span class="checkbox"><t t-esc="'☑' if o.fdw_illness_mental else '☐'"/></span> i. Mental illness &nbsp;
+                <span class="checkbox"><t t-esc="'☑' if o.fdw_illness_epilepsy else '☐'"/></span> ii. Epilepsy &nbsp;
+                <span class="checkbox"><t t-esc="'☑' if o.fdw_illness_asthma else '☐'"/></span> iii. Asthma &nbsp;
+                <span class="checkbox"><t t-esc="'☑' if o.fdw_illness_diabetes else '☐'"/></span> iv. Diabetes &nbsp;
+                <span class="checkbox"><t t-esc="'☑' if o.fdw_illness_hypertension else '☐'"/></span> v. Hypertension &nbsp;
+                <span class="checkbox"><t t-esc="'☑' if o.fdw_illness_tuberculosis else '☐'"/></span> vi. Tuberculosis &nbsp;
+                <span class="checkbox"><t t-esc="'☑' if o.fdw_illness_heart_disease else '☐'"/></span> vii. Heart disease &nbsp;
+                <span class="checkbox"><t t-esc="'☑' if o.fdw_illness_malaria else '☐'"/></span> viii. Malaria &nbsp;
+                <span class="checkbox"><t t-esc="'☑' if o.fdw_illness_operations else '☐'"/></span> ix. Operations &nbsp;
+                x. Others: <t t-esc="o.fdw_illness_others or ''"/>
+              </td>
+            </tr>
+            <tr>
+              <td>16. Physical disabilities: <t t-esc="o.fdw_physical_disabilities or ''"/></td>
+            </tr>
+            <tr>
+              <td>17. Dietary restrictions: <t t-esc="o.fdw_dietary_restrictions or ''"/></td>
+            </tr>
+            <tr>
+              <td>18. Food handling preferences:
+                <span class="checkbox"><t t-esc="'☑' if o.fdw_food_no_pork else '☐'"/></span> No pork
+                <span class="checkbox"><t t-esc="'☑' if o.fdw_food_no_beef else '☐'"/></span> No beef
+                <span class="checkbox"><t t-esc="'☑' if bool(o.fdw_food_others) else '☐'"/></span> Others:
+                <t t-esc="o.fdw_food_others or ''"/>
+              </td>
+            </tr>
+          </table>
+
+          <div class="section-title">A3 Others</div>
+          <table class="table">
+            <tr>
+              <td class="w-50">19. Preference for rest day: <t t-esc="o.fdw_rest_days_per_month or ''"/> rest day(s) per month.</td>
+              <td>20. Any other remarks: <t t-esc="o.fdw_other_remarks_a or ''"/></td>
+            </tr>
+          </table>
+
+          <div class="footer-code">A-1</div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- ======================= PAGE A-2 ======================= -->
+        <div class="page">
+          <div class="section-title">B) SKILLS OF FDW</div>
+          <div class="section-title">B1 Method of Evaluation of Skills</div>
+          <table class="table">
+            <tr>
+              <td class="no-border">
+                <span class="checkbox"><t t-esc="'☑' if o.fdw_eval_declared else '☐'"/></span> Based on FDW’s declaration, no evaluation/observation by Singapore EA or overseas training centre/EA
+              </td>
+            </tr>
+            <tr>
+              <td class="no-border">
+                <span class="checkbox"><t t-esc="'☑' if o.fdw_eval_sg_ea else '☐'"/></span> Interviewed by Singapore EA &nbsp;&nbsp;
+                <span class="checkbox"><t t-esc="'☑' if o.fdw_eval_phone else '☐'"/></span> Interviewed via telephone/teleconference &nbsp;&nbsp;
+                <span class="checkbox"><t t-esc="'☑' if o.fdw_eval_video else '☐'"/></span> Interviewed via videoconference &nbsp;&nbsp;
+                <span class="checkbox"><t t-esc="'☑' if o.fdw_eval_in_person else '☐'"/></span> Interviewed in person &nbsp;&nbsp;
+                <span class="checkbox"><t t-esc="'☑' if o.fdw_eval_in_person_observed else '☐'"/></span> Interviewed in person and also made observation of FDW
+              </td>
+            </tr>
+          </table>
+
+          <div class="section-title">Skills Assessment / Observation</div>
+          <table class="table">
+            <tr>
+              <th>S/No</th>
+              <th>Areas of Work</th>
+              <th>Willingness</th>
+              <th>Experience</th>
+              <th>No. of years</th>
+              <th>Assessment/Observation (1..5/N.A)</th>
+              <th>Details</th>
+            </tr>
+            <t t-set="idx" t-value="1"/>
+            <t t-foreach="o.fdw_skill_line_ids.filtered(lambda l: l.category == 'sg')" t-as="l">
+              <tr>
+                <td><t t-esc="idx"/></td>
+                <td><t t-esc="dict(l._fields['area'].selection).get(l.area)"/></td>
+                <td><t t-esc="'Yes' if l.willingness else 'No'"/></td>
+                <td><t t-esc="'Yes' if l.experience else 'No'"/></td>
+                <td><t t-esc="l.years or ''"/></td>
+                <td><t t-esc="dict(l._fields['assessment'].selection).get(l.assessment) if l.assessment else ''"/></td>
+                <td>
+                  <t t-if="l.area == 'infants_children'">Age range: <t t-esc="l.age_range or ''"/></t>
+                  <t t-if="l.area == 'cooking'">Cuisines: <t t-esc="l.cuisines or ''"/></t>
+                  <t t-if="l.area == 'language'">Language: <t t-esc="l.language_detail or ''"/></t>
+                  <t t-if="l.area == 'other'">Other skill: <t t-esc="l.other_skill or ''"/></t>
+                  <t t-if="l.notes"> — <t t-esc="l.notes"/></t>
+                </td>
+              </tr>
+              <t t-set="idx" t-value="idx + 1"/>
+            </t>
+          </table>
+
+          <div class="footer-code">A-2</div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- ======================= PAGE A-3 ======================= -->
+        <div class="page">
+          <div class="section-title">Interviewed by overseas training centre / EA</div>
+          <p>
+            <span class="checkbox"><t t-esc="'☑' if o.fdw_overseas_tc_checked else '☐'"/></span>
+            Please state name of foreign training centre / EA: <t t-esc="o.fdw_overseas_tc_name or ''"/> —
+            State if the third party is certified (e.g. ISO9001) or audited periodically by the EA:
+            <t t-esc="o.fdw_overseas_tc_certified or ''"/>
+          </p>
+
+          <div class="section-title">Skills Assessment (Overseas training centre / EA)</div>
+          <table class="table">
+            <tr>
+              <th>S/No</th>
+              <th>Areas of Work</th>
+              <th>Willingness</th>
+              <th>Experience</th>
+              <th>No. of years</th>
+              <th>Assessment/Observation (1..5/N.A)</th>
+              <th>Details</th>
+            </tr>
+            <t t-set="idx2" t-value="1"/>
+            <t t-foreach="o.fdw_skill_line_ids.filtered(lambda l: l.category == 'overseas')" t-as="l">
+              <tr>
+                <td><t t-esc="idx2"/></td>
+                <td><t t-esc="dict(l._fields['area'].selection).get(l.area)"/></td>
+                <td><t t-esc="'Yes' if l.willingness else 'No'"/></td>
+                <td><t t-esc="'Yes' if l.experience else 'No'"/></td>
+                <td><t t-esc="l.years or ''"/></td>
+                <td><t t-esc="dict(l._fields['assessment'].selection).get(l.assessment) if l.assessment else ''"/></td>
+                <td>
+                  <t t-if="l.area == 'infants_children'">Age range: <t t-esc="l.age_range or ''"/></t>
+                  <t t-if="l.area == 'cooking'">Cuisines: <t t-esc="l.cuisines or ''"/></t>
+                  <t t-if="l.area == 'language'">Language: <t t-esc="l.language_detail or ''"/></t>
+                  <t t-if="l.area == 'other'">Other skill: <t t-esc="l.other_skill or ''"/></t>
+                  <t t-if="l.notes"> — <t t-esc="l.notes"/></t>
+                </td>
+              </tr>
+              <t t-set="idx2" t-value="idx2 + 1"/>
+            </t>
+          </table>
+
+          <div class="section-title">C) EMPLOYMENT HISTORY OF THE FDW — C1 Overseas</div>
+          <table class="table">
+            <tr>
+              <th>From</th>
+              <th>To</th>
+              <th>Country (incl. home country)</th>
+              <th>Employer</th>
+              <th>Work Duties</th>
+              <th>Remarks</th>
+            </tr>
+            <t t-foreach="o.fdw_emphist_overseas_ids" t-as="eh">
+              <tr>
+                <td><t t-esc="eh.date_from or ''"/></td>
+                <td><t t-esc="eh.date_to or ''"/></td>
+                <td><t t-esc="eh.country or ''"/></td>
+                <td><t t-esc="eh.employer or ''"/></td>
+                <td><t t-esc="eh.work_duties or ''"/></td>
+                <td><t t-esc="eh.remarks or ''"/></td>
+              </tr>
+            </t>
+          </table>
+
+          <div class="footer-code">A-3</div>
+        </div>
+
+        <div class="page-break"></div>
+
+        <!-- ======================= PAGE A-4 ======================= -->
+        <div class="page">
+          <div class="section-title">C2 Employment History in Singapore</div>
+          <p>
+            Previous working experience in Singapore:
+            <span class="checkbox"><t t-esc="'☑ Yes' if o.fdw_prev_sg_experience else '☐ No'"/></span>
+          </p>
+          <p class="small muted">
+            (The EA is required to obtain the FDW’s employment history from MOM and furnish the employer with the employment history of the FDW. The employer may also verify the FDW’s employment history in Singapore through WPOL using SingPass)
+          </p>
+
+          <div class="section-title">C3 Feedback from previous employers in Singapore</div>
+          <p><t t-esc="'Feedback was obtained' if o.fdw_feedback_obtained == 'obtained' else 'Feedback was not obtained'"/></p>
+          <table class="table">
+            <tr>
+              <th>Employer</th>
+              <th>Feedback</th>
+            </tr>
+            <t t-foreach="o.fdw_feedback_line_ids" t-as="fb">
+              <tr>
+                <td><t t-esc="fb.employer_name or ''"/></td>
+                <td><t t-esc="fb.feedback or ''"/></td>
+              </tr>
+            </t>
+          </table>
+
+          <div class="section-title">D) AVAILABILITY OF FDW TO BE INTERVIEWED BY PROSPECTIVE EMPLOYER</div>
+          <table class="table">
+            <tr>
+              <td class="no-border">
+                <span class="checkbox"><t t-esc="'☑' if o.fdw_interview_availability == 'not_available' else '☐'"/></span> FDW is not available for interview &nbsp;&nbsp;
+                <span class="checkbox"><t t-esc="'☑' if o.fdw_interview_availability == 'phone' else '☐'"/></span> FDW can be interviewed by phone &nbsp;&nbsp;
+                <span class="checkbox"><t t-esc="'☑' if o.fdw_interview_availability == 'video' else '☐'"/></span> FDW can be interviewed by video-conference &nbsp;&nbsp;
+                <span class="checkbox"><t t-esc="'☑' if o.fdw_interview_availability == 'in_person' else '☐'"/></span> FDW can be interviewed in person
+              </td>
+            </tr>
+          </table>
+
+          <div class="section-title">E) OTHER REMARKS</div>
+          <table class="table">
+            <tr>
+              <td><t t-esc="o.fdw_other_remarks_e or ''"/></td>
+            </tr>
+          </table>
+
+          <table class="table">
+            <tr>
+              <td>
+                <b>FDW Name and Signature</b><br/>
+                <t t-esc="o.name or ''"/><br/>
+                Date: <t t-esc="o.fdw_fdw_sign_date or ''"/>
+              </td>
+              <td>
+                <b>EA Personnel Name and Registration Number</b><br/>
+                <t t-esc="o.fdw_ea_personnel_name or ''"/> — <t t-esc="o.fdw_ea_personnel_regno or ''"/><br/>
+                Date: <t t-esc="o.fdw_ea_sign_date or ''"/>
+              </td>
+            </tr>
+          </table>
+
+          <table class="table">
+            <tr>
+              <td>
+                I have gone through the 4 page biodata of this FDW and confirm that I would like to employ her<br/><br/>
+                <b>Employer Name and NRIC No.</b> <t t-esc="o.fdw_employer_name_nric or ''"/><br/>
+                Date: <t t-esc="o.fdw_employer_confirm_date or ''"/>
+              </td>
+            </tr>
+          </table>
+
+          <div class="small muted">
+            <b>IMPORTANT NOTES FOR EMPLOYERS WHEN USING THE SERVICES OF AN EA</b><br/>
+            • Do consider asking for an FDW who is able to communicate in a language you require, and interview her (in person/phone/videoconference) to ensure that she can communicate adequately.<br/>
+            • Do consider requesting for an FDW who has a proven ability to perform the chores you require, for example, performing household chores (especially if she is required to hang laundry from a high-rise unit), cooking and caring for young children or the elderly.<br/>
+            • Do work together with the EA to ensure that a suitable FDW is matched to you according to your needs and requirements.<br/>
+            • You may wish to pay special attention to your prospective FDW’s employment history and feedback from the FDW’s previous employer(s) before employing her.
+          </div>
+
+          <div class="footer-code">A-4</div>
+        </div>
+      </t>
+    </t>
+  </template>
+</odoo>
